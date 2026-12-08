@@ -3,15 +3,24 @@
 # Prediksi Risiko Stroke
 # ==========================================
 
+from pathlib import Path
 import joblib
 import pandas as pd
 import streamlit as st
 
-st.set_page_config(page_title="Prediksi Risiko Stroke", page_icon="🧠", layout="centered")
+st.set_page_config(page_title="Prediksi Risiko Stroke", page_icon="🩺", layout="centered")
 
 @st.cache_resource
 def load_package():
-   return joblib.load("deployment_model/stroke_deployment (1).joblib")
+    kandidat = list(Path(__file__).parent.rglob("*.joblib"))
+    if not kandidat:
+        daftar_file = [
+            str(p.relative_to(Path(__file__).parent))
+            for p in Path(__file__).parent.rglob("*")
+            if p.is_file()
+        ]
+        raise FileNotFoundError(f"File .joblib belum ada di GitHub. Isi repo: {daftar_file}")
+    return joblib.load(kandidat[0])
 
 package = load_package()
 models = package["models"]
