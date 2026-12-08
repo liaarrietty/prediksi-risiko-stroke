@@ -11,7 +11,7 @@ st.set_page_config(page_title="Prediksi Risiko Stroke", page_icon="🧠", layout
 
 @st.cache_resource
 def load_package():
-    return joblib.load("deployment_model/stroke_deployment.joblib")
+    return joblib.load("stroke_deployment.joblib")
 
 package = load_package()
 models = package["models"]
